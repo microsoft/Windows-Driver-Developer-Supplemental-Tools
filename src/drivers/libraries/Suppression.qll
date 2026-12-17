@@ -181,8 +181,8 @@ class CASuppressionScope extends ElementBase instanceof CASuppression {
     exists(File f |
       super.scopeCovers(f, startline, endline) and
       filepath = f.getAbsolutePath() and
-      startcolumn = 1 and
-      endcolumn = 1
+      startcolumn = 0 and
+      endcolumn = 0
     )
   }
 }
@@ -239,7 +239,7 @@ class SuppressPragma extends CASuppression {
       result = nextLine - this.getLocation().getEndLine()
     )
   }
-  
+
   /**
    * --- AI-generated ---
    *
@@ -389,7 +389,5 @@ class SuppressionPushPopSegment extends Location {
   }
 
   /** Returns a disable pragma within this push/pop segment. */
-  DisablePragma getADisablePragma() {
-    disableInSegment(result, this)
-  }
+  DisablePragma getADisablePragma() { disableInSegment(result, this) }
 }
